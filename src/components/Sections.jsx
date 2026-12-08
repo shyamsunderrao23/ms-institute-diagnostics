@@ -30,6 +30,7 @@ import {
   documents,
   courses,
   gallery,
+  galleryPosters,
   reels,
   videos,
   founder,
@@ -610,6 +611,25 @@ export function GalleryAndReels() {
               <span className="absolute bottom-3.5 left-3.5 right-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
                 {g.alt}
               </span>
+            </button>
+          ))}
+        </div>
+
+        {/* 4 Full Uncropped Posters — 2 per row */}
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {galleryPosters.map((p) => (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => setPreview(p)}
+              className="reveal group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:shadow-xl"
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                loading="lazy"
+                className="h-auto w-full object-contain"
+              />
             </button>
           ))}
         </div>
