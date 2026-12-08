@@ -19,6 +19,10 @@ export const contact = {
   shortLocation: 'Nizampet, Hyderabad',
   hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
   socialHandle: 'MS Institute of Diagnostics',
+  instagramUrl: 'https://www.instagram.com/msinstituteofdiagnostics/?hl=en',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243527.532696599!2d78.08446279453128!3d17.501894100000012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9170027a0509%3A0xdefb31e14fde7e41!2sMS%20INSTITUTE%20OF%20DIAGNOSTICS!5e0!3m2!1sen!2sin!4v1796706335643!5m2!1sen!2sin',
+  mapLinkUrl: 'https://maps.google.com/?q=MS+INSTITUTE+OF+DIAGNOSTICS+Nizampet+Hyderabad',
 }
 
 export const navLinks = [
@@ -41,8 +45,8 @@ export const heroBanners = [
     subtitle:
       'Hands-on clinical lab training with real patient samples, automated analyzers, and complete diagnostic workflow in Nizampet, Hyderabad.',
     chips: ['MLT', 'DMLT', 'BSc MLT', 'B.Voc MLT'],
-    bannerImage: '/images/banners/banner-1.jpg',
-    bannerAlt: 'Indian medical lab students performing hands-on diagnostic training',
+    bannerImage: '/images/banners/reel-banner-1.jpg',
+    bannerAlt: 'MSID students practicing sample inspection and biochemistry pipetting',
     ctaText: 'Explore 45-Day Program',
     ctaHref: '#courses',
   },
@@ -55,22 +59,22 @@ export const heroBanners = [
     subtitle:
       'Train directly on CBC Cell Counters, Biochemistry Analyzers, Sample Processing, Liver/Kidney/Lipid Profiles, ESR & Electrolytes.',
     chips: ['CBC Cell Counter', 'Biochemistry Analyzer', 'Quality Control'],
-    bannerImage: '/images/banners/banner-2.jpg',
-    bannerAlt: 'Automated CBC cell counter and biochemistry analyzers with blood sample racks',
+    bannerImage: '/images/banners/reel-banner-2.jpg',
+    bannerAlt: 'MSID lab students performing real-time pipetting and diagnostic processing',
     ctaText: 'Compare MSID vs Others',
     ctaHref: '#compare',
   },
   {
     id: 'microscopy-mentorship',
-    tabLabel: 'Microscopy & Mentorship',
+    tabLabel: 'Live Mentorship',
     eyebrow: 'Personal Daily Mentorship',
     titleStart: 'Real Experience,',
     titleHighlight: 'Better Career',
     subtitle:
-      'Daily microscopy, urine profile, and report interpretation guided personally by our Founder & Lead Teacher for freshers & job seekers.',
+      'Daily classes, order of draw, report interpretation, and hands-on lab work guided personally by our Founder & Lead Teacher.',
     chips: ['Freshers', 'Final Year Students', 'Job Seekers'],
-    bannerImage: '/images/banners/banner-3.jpg',
-    bannerAlt: 'Clinical microscopy and pathology training session in a modern diagnostic lab',
+    bannerImage: '/images/banners/reel-banner-3.jpg',
+    bannerAlt: 'MSID Founder teaching Order of Draw on whiteboard and guiding lab students',
     ctaText: 'View All Lab Modules',
     ctaHref: '#services',
   },
@@ -298,21 +302,23 @@ export const videos = [
 ]
 
 export const gallery = [
-  { src: '/images/msid-poster.jpg', alt: 'MSID 45 Days Practical Training Program', span: 'md:col-span-2 md:row-span-2' },
-  { src: '/images/lab-workbench.jpg', alt: 'Diagnostic lab workbench' },
-  { src: '/images/pipette-tubes.jpg', alt: 'Sample processing & pipetting' },
-  { src: '/images/lab-team.jpg', alt: 'Lab students in training' },
-  { src: '/images/microscope-research.jpg', alt: 'Microscopy & urine analysis', span: 'md:col-span-2' },
-  { src: '/images/vials-gloves.jpg', alt: 'Biochemistry vials & sample handling' },
-  { src: '/images/micropipette-tech.jpg', alt: 'Real-time instrument & pipette practice' },
+  { src: '/images/msid-poster.jpg', alt: 'MSID 45 Days Practical Training Program', span: 'col-span-2 md:col-span-2 md:row-span-2' },
+  { src: '/images/gallery/gallery-1.jpg', alt: 'Diagnostic Center Reception & Waiting Lounge' },
+  { src: '/images/gallery/gallery-2.jpg', alt: 'Centrifuge & Sample Preparation Station' },
+  { src: '/images/gallery/gallery-3.jpg', alt: 'Vacutainer Tubes & Sample Collection Desk', span: 'col-span-2 md:col-span-2' },
+  { src: '/images/gallery/gallery-4.png', alt: 'Automated Hematology & Biochemistry Analyzers', span: 'col-span-2 md:col-span-2' },
+  { src: '/images/gallery/gallery-5.png', alt: 'Clinical Lab Equipment & Reagent Storage' },
+  { src: '/images/gallery/gallery-6.png', alt: 'Center Lobby & Student Orientation Area' },
 ]
 
-export const reels = [
-  { src: '/reels/reel-hematology.mp4', poster: '/images/lab-team.jpg', title: 'CBC & Cell Counter Lab', views: '12.4K' },
-  { src: '/reels/reel-pipetting.mp4', poster: '/images/vials-gloves.jpg', title: 'Sample Processing Practice', views: '9.8K' },
-  { src: '/reels/reel-microscopy.mp4', poster: '/images/microscope-research.jpg', title: 'Urine Analysis & Microscopy', views: '15.1K' },
-  { src: '/reels/reel-clinical-care.mp4', poster: '/images/medical-mentor.jpg', title: 'Patient Handling & Workflow', views: '7.6K' },
-]
+const reelNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21]
+
+export const reels = reelNumbers.map((n, idx) => ({
+  id: `v${n}`,
+  src: `/reels/v${n}.mp4`,
+  title: `MSID Lab Reel #${idx + 1}`,
+  tag: `Reel ${idx + 1}`,
+}))
 
 export const testimonials = [
   {

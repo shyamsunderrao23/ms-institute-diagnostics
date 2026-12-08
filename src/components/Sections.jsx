@@ -18,6 +18,8 @@ import {
   MessageCircle,
   Star,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Quote,
 } from 'lucide-react'
 import {
@@ -485,51 +487,79 @@ export function VideoShowcase() {
 }
 
 /* ---------------- 5. Gallery & Vertical Reels ---------------- */
-function ReelCard({ reel }) {
+function ReelCard({ reel, isUnmuted, onToggleMute }) {
   const ref = useRef(null)
-  const [muted, setMuted] = useState(true)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()),
-      { threshold: 0.5 },
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => {})
+        } else {
+          el.pause()
+        }
+      },
+      { threshold: 0.35 },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.muted = !isUnmuted
+    if (isUnmuted) {
+      el.play().catch(() => {})
+    }
+  }, [isUnmuted])
+
   return (
-    <div className="reveal group relative aspect-[9/16] w-60 shrink-0 snap-center overflow-hidden rounded-3xl bg-navy-900 shadow-lg ring-2 ring-slate-100 sm:w-auto">
+    <div className="group relative aspect-[9/16] w-72 shrink-0 snap-start overflow-hidden rounded-[2rem] bg-navy-950 shadow-xl ring-2 ring-slate-100 transition duration-300 hover:ring-teal-400 sm:w-80 lg:w-[320px]">
       <video
         ref={ref}
         src={reel.src}
-        poster={reel.poster}
-        muted={muted}
+        autoPlay
+        muted={!isUnmuted}
         loop
         playsInline
+        preload="metadata"
         className="h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />
-      <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 rounded-full bg-white/95 py-1 pl-1.5 pr-2.5">
-          <img src="/msid-logo.png" alt="" className="h-5 w-auto" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-950/35" />
+
+      {/* Top bar: Instagram link badge + Mute/Unmute button */}
+      <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
+        <a
+          href={contact.instagramUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-1.5 rounded-full bg-white/95 py-1 pl-1.5 pr-2.5 shadow-sm transition hover:bg-teal-50"
+        >
+          <img src="/msid-logo.png" alt="" className="h-4 w-auto" />
           <span className="text-[10px] font-bold text-navy-900">@msid</span>
-        </div>
+        </a>
         <button
           type="button"
-          onClick={() => setMuted((m) => !m)}
-          className="rounded-full bg-white/20 p-1.5 text-white backdrop-blur hover:bg-white/30"
-          aria-label="Toggle sound"
+          onClick={onToggleMute}
+          aria-label={isUnmuted ? 'Mute reel' : 'Unmute reel'}
+          className={`flex h-10 w-10 items-center justify-center rounded-full shadow-md backdrop-blur transition ${
+            isUnmuted
+              ? 'bg-teal-600 text-white ring-2 ring-white/80'
+              : 'bg-navy-950/65 text-white hover:bg-teal-600'
+          }`}
         >
-          {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+          {isUnmuted ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
         </button>
       </div>
-      <div className="absolute bottom-4 left-4 right-4">
-        <p className="font-serif text-base font-bold text-white">{reel.title}</p>
-        <p className="mt-1 flex items-center gap-1 text-xs text-slate-300">
-          <Eye className="h-3.5 w-3.5" /> {reel.views} views
+
+      {/* Bottom title */}
+      <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5">
+        <p className="font-serif text-sm font-bold text-white">{reel.title}</p>
+        <p className="mt-0.5 text-[11px] font-medium text-teal-300">
+          {isUnmuted ? 'Sound On' : 'Tap speaker icon for sound'}
         </p>
       </div>
     </div>
@@ -538,6 +568,19 @@ function ReelCard({ reel }) {
 
 export function GalleryAndReels() {
   const [preview, setPreview] = useState(null)
+  const [unmutedId, setUnmutedId] = useState(null)
+  const [showAllReels, setShowAllReels] = useState(false)
+  const reelsRowRef = useRef(null)
+
+  const scrollReels = (dir) => {
+    const el = reelsRowRef.current
+    if (!el) return
+    el.scrollBy({ left: dir * 680, behavior: 'smooth' })
+  }
+
+  const toggleMute = (id) => {
+    setUnmutedId((curr) => (curr === id ? null : id))
+  }
 
   return (
     <section id="gallery" className="bg-white py-16 lg:py-24">
@@ -545,17 +588,17 @@ export function GalleryAndReels() {
         <SectionHeading
           eyebrow="Images & Reels"
           title="Life Inside MS Institute of Diagnostics"
-          subtitle="Explore our practical lab sessions, equipment gallery, and behind-the-scenes reels."
+          subtitle="Explore our practical lab sessions, equipment gallery, and real lab reels."
         />
 
-        {/* Image Gallery Grid */}
+        {/* Bento Collage Gallery Grid (Poster + 6 real center & lab photos) */}
         <div className="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
           {gallery.map((g) => (
             <button
               key={g.src}
               type="button"
               onClick={() => setPreview(g)}
-              className={`reveal group relative overflow-hidden rounded-2xl border border-slate-100 ${g.span || ''}`}
+              className={`reveal group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm transition hover:shadow-xl ${g.span || ''}`}
             >
               <img
                 src={g.src}
@@ -563,34 +606,91 @@ export function GalleryAndReels() {
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-              <span className="absolute bottom-3.5 left-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent opacity-0 transition group-hover:opacity-100" />
+              <span className="absolute bottom-3.5 left-3.5 right-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
                 {g.alt}
               </span>
             </button>
           ))}
         </div>
 
-        {/* Reels Row */}
+        {/* All Real MSID Reels (inline autoplay, sound only on mute button click) */}
         <div id="reels" className="mt-16">
-          <div className="flex items-end justify-between">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
-                Short Reels
+                Real Lab Reels ({reels.length} Videos)
               </p>
               <h3 className="mt-1 font-serif text-2xl font-extrabold text-navy-900">
-                Latest Lab Reels
+                Watch Our Latest Reels
               </h3>
             </div>
-            <span className="hidden text-xs font-medium text-slate-500 sm:inline">
-              Follow @{contact.socialHandle}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white"
+              >
+                Follow on Instagram
+              </a>
+              {!showAllReels && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => scrollReels(-1)}
+                    aria-label="Scroll reels left"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollReels(1)}
+                    aria-label="Scroll reels right"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowAllReels((s) => !s)}
+                className="rounded-full bg-navy-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-teal-600"
+              >
+                {showAllReels ? 'Switch to Slider' : `View All ${reels.length} Reels`}
+              </button>
+            </div>
           </div>
-          <div className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-            {reels.map((r) => (
-              <ReelCard key={r.src} reel={r} />
-            ))}
-          </div>
+
+          {showAllReels ? (
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {reels.map((r) => (
+                <div key={r.id} className="flex justify-center [&>div]:w-full">
+                  <ReelCard
+                    reel={r}
+                    isUnmuted={unmutedId === r.id}
+                    onToggleMute={() => toggleMute(r.id)}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div
+              ref={reelsRowRef}
+              className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
+            >
+              {reels.map((r) => (
+                <ReelCard
+                  key={r.id}
+                  reel={r}
+                  isUnmuted={unmutedId === r.id}
+                  onToggleMute={() => toggleMute(r.id)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -710,7 +810,92 @@ export function FAQ() {
   )
 }
 
-/* ---------------- 8. Clean CTA Banner & Light Footer (Reference UI) ---------------- */
+/* ---------------- 8. Exact Google Maps Location (Above Footer) ---------------- */
+export function LocationMap() {
+  return (
+    <section id="location" className="bg-[#F4FAFA] py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Visit Us"
+          title="Find MS Institute of Diagnostics"
+          subtitle="Visit our diagnostic lab in Nizampet, Hyderabad to see our instruments and meet our faculty."
+        />
+
+        <div className="reveal mt-10 grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-navy-900/5 lg:grid-cols-12">
+          {/* Left: Location Details */}
+          <div className="flex flex-col justify-between bg-navy-900 p-7 text-white sm:p-9 lg:col-span-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-400">
+                <MapPin className="h-3.5 w-3.5" /> Exact Lab Location
+              </span>
+              <h3 className="mt-4 font-serif text-2xl font-extrabold leading-snug">
+                MS Institute of Diagnostics
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {contact.address}
+              </p>
+
+              <ul className="mt-6 space-y-4 border-t border-white/10 pt-6 text-sm">
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
+                  <div>
+                    <p className="text-xs text-slate-400">Admissions &amp; Enquiries</p>
+                    <a
+                      href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                      className="font-bold text-white hover:text-teal-400"
+                    >
+                      {contact.phone}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
+                  <div>
+                    <p className="text-xs text-slate-400">Lab Timings</p>
+                    <p className="font-semibold text-white">{contact.hours}</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 space-y-2.5">
+              <a
+                href={contact.mapLinkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-600 py-3 text-sm font-bold text-white transition hover:bg-teal-500"
+              >
+                <MapPin className="h-4 w-4" /> Get Directions on Google Maps
+              </a>
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/10 py-3 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <MessageCircle className="h-4 w-4 text-teal-400" /> WhatsApp {contact.displayPhone}
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Exact Google Maps Embed */}
+          <div className="min-h-[360px] bg-slate-100 lg:col-span-8 lg:min-h-[430px]">
+            <iframe
+              title="MS Institute of Diagnostics Location Map"
+              src={contact.mapEmbedUrl}
+              className="h-full min-h-[360px] w-full border-0 lg:min-h-[430px]"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- 9. Clean CTA Banner & Light Footer (Reference UI) ---------------- */
 export function Footer() {
   return (
     <footer id="contact" className="border-t border-slate-200 bg-[#F8FBFB]">
@@ -809,7 +994,15 @@ export function Footer() {
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} MS Institute of Diagnostics (MSID). All rights reserved.</p>
           <p>
-            Instagram &amp; Facebook: <span className="font-semibold text-navy-900">{contact.socialHandle}</span>
+            Follow us on Instagram:{' '}
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-navy-900 underline-offset-2 hover:text-teal-600 hover:underline"
+            >
+              @msinstituteofdiagnostics
+            </a>
           </p>
         </div>
       </div>

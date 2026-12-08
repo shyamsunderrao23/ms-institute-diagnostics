@@ -8,6 +8,7 @@ import {
   GalleryAndReels,
   Testimonials,
   FAQ,
+  LocationMap,
   Footer,
 } from './components/Sections.jsx'
 
@@ -25,6 +26,7 @@ export default function App() {
         <GalleryAndReels />
         <Testimonials />
         <FAQ />
+        <LocationMap />
       </main>
       <Footer />
     </>
