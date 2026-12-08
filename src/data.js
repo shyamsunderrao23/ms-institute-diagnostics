@@ -309,6 +309,10 @@ export const gallery = [
   { src: '/images/gallery/gallery-4.png', alt: 'Automated Hematology & Biochemistry Analyzers', span: 'col-span-2 md:col-span-2' },
   { src: '/images/gallery/gallery-5.png', alt: 'Clinical Lab Equipment & Reagent Storage' },
   { src: '/images/gallery/gallery-6.png', alt: 'Center Lobby & Student Orientation Area' },
+  { src: '/images/img1.jpeg', alt: 'MSID Hands-On Practical Lab Session 1' },
+  { src: '/images/img2.jpeg', alt: 'MSID Hands-On Practical Lab Session 2' },
+  { src: '/images/img3.jpeg', alt: 'MSID Hands-On Practical Lab Session 3' },
+  { src: '/images/img4.jpeg', alt: 'MSID Hands-On Practical Lab Session 4' },
 ]
 
 const reelNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21]
