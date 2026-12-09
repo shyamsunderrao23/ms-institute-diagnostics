@@ -1,9 +1,10 @@
-import { Navbar, useReveal } from './components/Common.jsx'
+import { Navbar, FloatingWhatsApp, useReveal } from './components/Common.jsx'
 import VideoHero from './components/VideoHero.jsx'
 import {
   ComparisonTable,
   FeeAndEligibility,
   Services,
+  PracticalServices,
   VideoShowcase,
   GalleryAndReels,
   Testimonials,
@@ -20,15 +21,17 @@ export default function App() {
       <main>
         <VideoHero />
         <ComparisonTable />
-        <FeeAndEligibility />
+        {/* <FeeAndEligibility /> */}
         <Services />
-        <VideoShowcase />
+        <PracticalServices />
+        {/* <VideoShowcase /> */}
         <GalleryAndReels />
         <Testimonials />
         <FAQ />
         <LocationMap />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </>
   )
 }

@@ -15,7 +15,6 @@ import {
   Play,
   Pause,
   CirclePlay,
-  MessageCircle,
   Star,
   ChevronDown,
   ChevronLeft,
@@ -25,13 +24,15 @@ import {
 import {
   comparisonRows,
   services,
+  practicalServices,
   trainingPillars,
   eligibility,
   documents,
   courses,
   gallery,
-  galleryPosters,
+  certificateGallery,
   reels,
+  reviewReels,
   videos,
   founder,
   testimonials,
@@ -39,54 +40,53 @@ import {
   contact,
 } from '../data.js'
 import { SectionHeading } from './Common.jsx'
-import { CheckBadgeIcon, CrossBadgeIcon } from './BrandIcons.jsx'
+import { CheckBadgeIcon, CrossBadgeIcon, WhatsAppIcon } from './BrandIcons.jsx'
 
 /* ---------------- 1. MSID vs Others Comparison Table (Reference UI) ---------------- */
 export function ComparisonTable() {
   return (
-    <section id="compare" className="bg-white py-16 lg:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="compare" className="bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="MSID vs Others"
           title="Here's What Sets Us Apart"
           subtitle="Compare our 45-day practical diagnostic training against conventional theory-heavy institutes."
         />
 
-        <div className="reveal mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-navy-900/5">
+        <div className="reveal mt-12 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-navy-900/5">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left">
+            <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-200">
-                  <th className="w-[26%] bg-slate-50 px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <th className="w-[26%] bg-slate-50 px-7 py-5 text-sm font-bold uppercase tracking-wider text-slate-500">
                     What Matters
                   </th>
-                  <th className="w-[40%] bg-teal-600 px-6 py-4 text-sm font-bold text-white">
+                  <th className="w-[40%] bg-teal-600 px-7 py-5 text-base font-extrabold text-white sm:text-lg">
                     MS Institute of Diagnostics (MSID)
                   </th>
-                  <th className="w-[34%] bg-slate-100 px-6 py-4 text-sm font-bold text-slate-600">
+                  <th className="w-[34%] bg-slate-100 px-7 py-5 text-base font-bold text-slate-600 sm:text-lg">
                     Other Institutes
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 text-base sm:text-[17px]">
                 {comparisonRows.map(({ icon: Icon, feature, msid, others }, idx) => (
                   <tr key={feature} className={idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white'}>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3.5">
-                        <Icon className="h-10 w-10 shrink-0 shadow-xs rounded-[10px]" />
-                        <span className="font-semibold text-navy-900">{feature}</span>
+                    <td className="px-7 py-5">
+                      <div className="flex items-center gap-4">
+                        <Icon className="h-12 w-12 shrink-0 rounded-xl shadow-xs" />
+                        <span className="font-bold text-navy-900">{feature}</span>
                       </div>
                     </td>
-                    <td className="bg-teal-50/35 px-6 py-4">
-                      <div className="flex items-start gap-2.5">
-                        <CheckBadgeIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                        <span className="font-medium text-navy-900">{msid}</span>
+                    <td className="bg-teal-50/35 px-7 py-5">
+                      <div className="flex items-start gap-3">
+                        <CheckBadgeIcon className="mt-0.5 h-6 w-6 shrink-0" />
+                        <span className="font-semibold leading-snug text-navy-900">{msid}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-start gap-2.5">
-                        <CrossBadgeIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                        <span className="text-slate-500">{others}</span>
+                    <td className="px-7 py-5">
+                      <div className="flex items-start gap-3">
+                        <CrossBadgeIcon className="mt-0.5 h-6 w-6 shrink-0" />
+                        <span className="leading-snug text-slate-500">{others}</span>
                       </div>
                     </td>
                   </tr>
@@ -154,7 +154,7 @@ export function FeeAndEligibility() {
               rel="noreferrer"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 py-3 text-sm font-extrabold text-navy-950 transition hover:bg-gold-400"
             >
-              Enroll via WhatsApp <ArrowRight className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4 text-navy-950" /> Enroll via WhatsApp <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
@@ -221,7 +221,7 @@ export function FeeAndEligibility() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-600"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-teal-400" /> WhatsApp
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp
                 </a>
               </div>
             </div>
@@ -235,7 +235,7 @@ export function FeeAndEligibility() {
 /* ---------------- 3. Why Choose MSID? Bento + Exact Services List & 6-Photo Strip ---------------- */
 export function Services() {
   return (
-    <section id="services" className="bg-white py-16 lg:py-24">
+    <section id="about" className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="What We Offer"
@@ -243,81 +243,61 @@ export function Services() {
           subtitle="Hands-on training, real experience, and a brighter career in diagnostics — backed by real lab instruments."
         />
 
-        {/* Bento Grid (matching reference tall left teal card + 2 stacked right cards) */}
-        <div id="about" className="reveal mt-12 grid gap-6 lg:grid-cols-12">
-          {/* Tall Left Brand Card */}
-          <div className="flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-navy-900 p-7 text-white shadow-xl lg:col-span-5">
-            <div>
-              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-teal-100">
-                Learn • Practice • Perform
-              </span>
-              <h3 className="mt-4 font-serif text-3xl font-extrabold leading-tight">
-                Unmatched Practical Lab Exposure
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-teal-50/90">
-                Unlike classroom courses, MSID trains you inside a real clinical diagnostic workflow with real
-                patient samples, daily instrument practice, report interpretation, and quality control.
-              </p>
-            </div>
-            <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-white/20">
-              <img
-                src="/images/lab-workbench.jpg"
-                alt="MSID diagnostic lab instruments"
-                className="h-56 w-full object-cover"
-              />
-            </div>
+        {/* About Us: Full Uncropped founder.png on Left + Clean Content on Right (no card boxes) */}
+        <div className="reveal mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Left: Full Uncropped Founder Image (no card wrapper) */}
+          <div className="lg:col-span-5">
+            <img
+              src="/images/founder.png"
+              alt="Founder and Lead Teacher at MS Institute of Diagnostics"
+              className="h-auto w-full rounded-2xl object-contain"
+            />
           </div>
 
-          {/* Right Column: Founder Card + Lab Workflow Card */}
-          <div className="grid gap-6 lg:col-span-7">
-            {/* Founder & Lead Teacher Card */}
-            <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-slate-200 bg-[#F4FAFA] p-6 sm:grid-cols-12 sm:p-7">
-              <div className="sm:col-span-8">
-                <span className="inline-block rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  {founder.role}
-                </span>
-                <h3 className="mt-3 font-serif text-2xl font-extrabold text-navy-900">
-                  Direct Mentorship From Our Founder &amp; Teacher
-                </h3>
-                <div className="mt-3 flex items-start gap-2 text-sm text-slate-600">
-                  <Quote className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                  <p className="leading-relaxed">{founder.quote}</p>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {founder.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-900 ring-1 ring-slate-200"
-                    >
-                      <CircleCheck className="h-3.5 w-3.5 text-teal-600" /> {h}
-                    </span>
-                  ))}
-                </div>
+          {/* Right: Clean About MSID & Founder Mentorship Content (no card boxes) */}
+          <div className="flex flex-col gap-7 lg:col-span-7">
+            <div>
+              <h3 className="font-serif text-2xl font-extrabold leading-tight text-navy-900 sm:text-3xl">
+                About MS Institute of Diagnostics
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                MS Institute of Diagnostics (MSID), located in <strong className="text-navy-900">Nizampet, Hyderabad</strong>,
+                bridges the gap between classroom theory and real diagnostic laboratory work. Unlike theory-heavy courses,
+                our 45-day practical program puts students directly in front of real patient samples, CBC cell counters,
+                biochemistry analyzers, and daily quality control.
+              </p>
+
+              <div className="mt-5 flex items-start gap-2.5 border-l-4 border-teal-600 pl-4 text-sm text-slate-600">
+                <Quote className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
+                <p className="leading-relaxed">{founder.quote}</p>
               </div>
-              <div className="sm:col-span-4">
-                <div className="mx-auto max-w-[190px] overflow-hidden rounded-2xl bg-white p-1 shadow-md ring-1 ring-teal-200">
-                  <img
-                    src={founder.image}
-                    alt="Founder and Lead Teacher at MSID"
-                    className="aspect-[4/4.5] w-full rounded-xl object-cover object-top"
-                  />
-                </div>
-              </div>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {founder.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className="flex items-start gap-2 text-xs font-semibold text-navy-900 sm:text-sm"
+                  >
+                    <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* 2x3 Exact Iconic Program Highlights Card */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+            {/* 2x3 Exact Iconic Program Highlights (clean, no card box) */}
+            <div className="border-t border-slate-200 pt-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
                   6 Core Training Highlights
                 </p>
-                <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-navy-900 ring-1 ring-teal-200">
+                <span className="text-xs font-extrabold text-navy-900">
                   Fee Only ₹9,999/- · 45 Days
                 </span>
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {trainingPillars.map(({ icon: Icon, title, desc }) => (
-                  <div key={title} className="flex items-center gap-3.5 rounded-xl p-2 hover:bg-slate-50">
+                  <div key={title} className="flex items-center gap-3.5 py-1.5">
                     <Icon className="h-11 w-11 shrink-0 rounded-xl shadow-xs" />
                     <div>
                       <h4 className="font-serif text-sm font-bold leading-snug text-navy-900">{title}</h4>
@@ -329,51 +309,40 @@ export function Services() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
 
-        {/* Exact 6-Card Visual Lab Modules Strip */}
-        <div className="reveal mt-10 rounded-3xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
-                Hands-On Lab Modules Covered
-              </p>
-              <h3 className="mt-1 font-serif text-xl font-extrabold text-navy-900 sm:text-2xl">
-                Every Major Diagnostic Test &amp; Analyzer You Will Master
-              </h3>
-            </div>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-navy-900 px-3.5 py-2 text-xs font-bold text-white">
-              <span>MLT</span>
-              <span className="text-teal-400">|</span>
-              <span>DMLT</span>
-              <span className="text-teal-400">|</span>
-              <span>BSc MLT</span>
-              <span className="text-teal-400">|</span>
-              <span>B.Voc MLT</span>
-            </div>
-          </div>
+/* ---------------- 3B. Dedicated Practical Services & Complete Lab Workflow ---------------- */
+export function PracticalServices() {
+  return (
+    <section id="services" className="border-y border-slate-200/80 bg-white py-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading title="Our Practical Training Services" />
 
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {services.map((s) => (
-              <div
-                key={s.title}
-                className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2.5 text-center transition duration-300 hover:-translate-y-1 hover:border-teal-400 hover:shadow-lg"
-              >
-                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
-                  <img
-                    src={s.image}
-                    alt={`${s.title} ${s.subtitle}`}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <h4 className="mt-3 font-serif text-sm font-bold leading-tight text-navy-900">
-                  {s.title}
-                </h4>
-                <p className="mt-0.5 text-xs font-medium leading-snug text-slate-500">
-                  {s.subtitle}
-                </p>
+        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {practicalServices.map(({ step, image, title, desc }) => (
+            <div key={title} className="reveal flex flex-col items-center text-center">
+              <div className="flex h-44 w-full items-center justify-center overflow-hidden">
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
               </div>
-            ))}
-          </div>
+              <div className="mt-5 flex items-center justify-center gap-2">
+                <span className="font-serif text-sm font-extrabold tracking-wider text-teal-600">
+                  {step}
+                </span>
+                <h3 className="font-serif text-xl font-extrabold text-navy-900 sm:text-[1.35rem]">
+                  {title}
+                </h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -453,9 +422,8 @@ export function VideoShowcase() {
                     key={v.src}
                     type="button"
                     onClick={() => select(i)}
-                    className={`flex w-full items-center gap-3 rounded-2xl p-2 text-left transition ${
-                      i === active ? 'bg-teal-50 ring-1 ring-teal-500/40' : 'hover:bg-slate-50'
-                    }`}
+                    className={`flex w-full items-center gap-3 rounded-2xl p-2 text-left transition ${i === active ? 'bg-teal-50 ring-1 ring-teal-500/40' : 'hover:bg-slate-50'
+                      }`}
                   >
                     <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-xl">
                       <img src={v.poster} alt="" className="h-full w-full object-cover" />
@@ -478,7 +446,7 @@ export function VideoShowcase() {
               rel="noreferrer"
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 py-3 text-xs font-bold text-white transition hover:bg-teal-600"
             >
-              <MessageCircle className="h-4 w-4 text-teal-400" /> Book a Live Lab Visit
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Book a Live Lab Visit
             </a>
           </div>
         </div>
@@ -497,7 +465,7 @@ function ReelCard({ reel, isUnmuted, onToggleMute }) {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.play().catch(() => {})
+          el.play().catch(() => { })
         } else {
           el.pause()
         }
@@ -513,12 +481,12 @@ function ReelCard({ reel, isUnmuted, onToggleMute }) {
     if (!el) return
     el.muted = !isUnmuted
     if (isUnmuted) {
-      el.play().catch(() => {})
+      el.play().catch(() => { })
     }
   }, [isUnmuted])
 
   return (
-    <div className="group relative aspect-[9/16] w-72 shrink-0 snap-start overflow-hidden rounded-[2rem] bg-navy-950 shadow-xl ring-2 ring-slate-100 transition duration-300 hover:ring-teal-400 sm:w-80 lg:w-[320px]">
+    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-[2rem] bg-navy-950 shadow-xl ring-2 ring-slate-100 transition duration-300 hover:ring-teal-400">
       <video
         ref={ref}
         src={reel.src}
@@ -546,11 +514,10 @@ function ReelCard({ reel, isUnmuted, onToggleMute }) {
           type="button"
           onClick={onToggleMute}
           aria-label={isUnmuted ? 'Mute reel' : 'Unmute reel'}
-          className={`flex h-10 w-10 items-center justify-center rounded-full shadow-md backdrop-blur transition ${
-            isUnmuted
-              ? 'bg-teal-600 text-white ring-2 ring-white/80'
-              : 'bg-navy-950/65 text-white hover:bg-teal-600'
-          }`}
+          className={`flex h-10 w-10 items-center justify-center rounded-full shadow-md backdrop-blur transition ${isUnmuted
+            ? 'bg-teal-600 text-white ring-2 ring-white/80'
+            : 'bg-navy-950/65 text-white hover:bg-teal-600'
+            }`}
         >
           {isUnmuted ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
         </button>
@@ -570,14 +537,50 @@ function ReelCard({ reel, isUnmuted, onToggleMute }) {
 export function GalleryAndReels() {
   const [preview, setPreview] = useState(null)
   const [unmutedId, setUnmutedId] = useState(null)
-  const [showAllReels, setShowAllReels] = useState(false)
-  const reelsRowRef = useRef(null)
+  const [galleryIdx, setGalleryIdx] = useState(0)
+  const [certIdx, setCertIdx] = useState(0)
+  const [reelPage, setReelPage] = useState(0)
+  const [reviewPage, setReviewPage] = useState(0)
 
-  const scrollReels = (dir) => {
-    const el = reelsRowRef.current
-    if (!el) return
-    el.scrollBy({ left: dir * 680, behavior: 'smooth' })
+  const getPerSlide = () => {
+    if (typeof window === 'undefined') return 4
+    if (window.innerWidth < 640) return 1
+    if (window.innerWidth < 1024) return 2
+    return 4
   }
+
+  const [perSlide, setPerSlide] = useState(getPerSlide)
+
+  useEffect(() => {
+    const onResize = () => setPerSlide(getPerSlide())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const reelSlides = []
+  for (let i = 0; i < reels.length; i += perSlide) {
+    reelSlides.push(reels.slice(i, i + perSlide))
+  }
+
+  const reviewSlides = []
+  for (let i = 0; i < reviewReels.length; i += perSlide) {
+    reviewSlides.push(reviewReels.slice(i, i + perSlide))
+  }
+
+  const safeReelPage = Math.min(reelPage, Math.max(0, reelSlides.length - 1))
+  const safeReviewPage = Math.min(reviewPage, Math.max(0, reviewSlides.length - 1))
+
+  const prevGallery = () => setGalleryIdx((i) => (i - 1 + gallery.length) % gallery.length)
+  const nextGallery = () => setGalleryIdx((i) => (i + 1) % gallery.length)
+  const prevCert = () =>
+    setCertIdx((i) => (i - 1 + certificateGallery.length) % certificateGallery.length)
+  const nextCert = () => setCertIdx((i) => (i + 1) % certificateGallery.length)
+
+  const prevReels = () => setReelPage((safeReelPage - 1 + reelSlides.length) % reelSlides.length)
+  const nextReels = () => setReelPage((safeReelPage + 1) % reelSlides.length)
+  const prevReviews = () =>
+    setReviewPage((safeReviewPage - 1 + reviewSlides.length) % reviewSlides.length)
+  const nextReviews = () => setReviewPage((safeReviewPage + 1) % reviewSlides.length)
 
   const toggleMute = (id) => {
     setUnmutedId((curr) => (curr === id ? null : id))
@@ -592,8 +595,59 @@ export function GalleryAndReels() {
           subtitle="Explore our practical lab sessions, equipment gallery, and real lab reels."
         />
 
-        {/* Bento Collage Gallery Grid (Poster + 6 real center & lab photos) */}
-        <div className="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4">
+        {/* Responsive Mobile Slider (only on mobile/tablet < md) */}
+        <div className="mt-8 md:hidden">
+          <div className="mb-4 flex items-center justify-end gap-2">
+            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+              {galleryIdx + 1} / {gallery.length}
+            </span>
+            <button
+              type="button"
+              onClick={prevGallery}
+              aria-label="Previous gallery photo"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextGallery}
+              aria-label="Next gallery photo"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="overflow-hidden rounded-2xl">
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{ transform: `translateX(-${galleryIdx * 100}%)` }}
+            >
+              {gallery.map((g) => (
+                <button
+                  key={g.src}
+                  type="button"
+                  onClick={() => setPreview(g)}
+                  className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm"
+                >
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent" />
+                  <span className="absolute bottom-3.5 left-4 right-4 text-left text-xs font-semibold text-white">
+                    {g.alt}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Bento Collage Gallery Grid (all 18 real images) */}
+        <div className="mt-12 hidden auto-rows-[200px] gap-4 md:grid md:grid-cols-4">
           {gallery.map((g) => (
             <button
               key={g.src}
@@ -615,102 +669,271 @@ export function GalleryAndReels() {
           ))}
         </div>
 
-        {/* 4 Full Uncropped Posters — 2 per row */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {galleryPosters.map((p) => (
-            <button
-              key={p.src}
-              type="button"
-              onClick={() => setPreview(p)}
-              className="reveal group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:shadow-xl"
-            >
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="h-auto w-full object-contain"
-              />
-            </button>
-          ))}
-        </div>
+        {/* Student Certificate Gallery — Responsive mobile slider + Desktop Bento */}
+        <div id="certificates" className="mt-20">
+          <SectionHeading title="Student Certificate Gallery" />
 
-        {/* All Real MSID Reels (inline autoplay, sound only on mute button click) */}
-        <div id="reels" className="mt-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
-                Real Lab Reels ({reels.length} Videos)
-              </p>
-              <h3 className="mt-1 font-serif text-2xl font-extrabold text-navy-900">
-                Watch Our Latest Reels
-              </h3>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={contact.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white"
-              >
-                Follow on Instagram
-              </a>
-              {!showAllReels && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => scrollReels(-1)}
-                    aria-label="Scroll reels left"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollReels(1)}
-                    aria-label="Scroll reels right"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </>
-              )}
+          {/* Responsive Mobile Slider (only on mobile/tablet < md) */}
+          <div className="mt-8 md:hidden">
+            <div className="mb-4 flex items-center justify-end gap-2">
+              <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+                {certIdx + 1} / {certificateGallery.length}
+              </span>
               <button
                 type="button"
-                onClick={() => setShowAllReels((s) => !s)}
-                className="rounded-full bg-navy-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-teal-600"
+                onClick={prevCert}
+                aria-label="Previous certificate"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
               >
-                {showAllReels ? 'Switch to Slider' : `View All ${reels.length} Reels`}
+                <ChevronLeft className="h-4 w-4" />
               </button>
+              <button
+                type="button"
+                onClick={nextCert}
+                aria-label="Next certificate"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="overflow-hidden rounded-2xl">
+              <div
+                className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{ transform: `translateX(-${certIdx * 100}%)` }}
+              >
+                {certificateGallery.map((c) => (
+                  <button
+                    key={c.src}
+                    type="button"
+                    onClick={() => setPreview(c)}
+                    className="relative flex aspect-[3/4] w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 shadow-sm"
+                  >
+                    <img
+                      src={c.src}
+                      alt={c.alt}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent px-4 pb-3.5 pt-8">
+                      <span className="block text-left text-xs font-semibold text-white">
+                        {c.alt}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {showAllReels ? (
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {reels.map((r) => (
-                <div key={r.id} className="flex justify-center [&>div]:w-full">
-                  <ReelCard
-                    reel={r}
-                    isUnmuted={unmutedId === r.id}
-                    onToggleMute={() => toggleMute(r.id)}
+          {/* Desktop Bento Certificate Gallery (unchanged) */}
+          <div className="hidden md:block">
+            {/* Row 1: Featured wide Certificate #1 + Certificate #2 */}
+            <div className="mt-12 grid auto-rows-[210px] grid-cols-2 gap-4 md:grid-cols-12">
+              {certificateGallery.slice(0, 2).map((c) => (
+                <button
+                  key={c.src}
+                  type="button"
+                  onClick={() => setPreview(c)}
+                  className={`reveal group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm transition hover:shadow-xl ${c.span || ''}`}
+                >
+                  <img
+                    src={c.src}
+                    alt={c.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
                   />
-                </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent opacity-0 transition group-hover:opacity-100" />
+                  <span className="absolute bottom-3.5 left-3.5 right-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
+                    {c.alt}
+                  </span>
+                </button>
               ))}
             </div>
-          ) : (
-            <div
-              ref={reelsRowRef}
-              className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
+
+            {/* Row 2: Certificates #3, #4, #5 displayed fully (uncropped 3:4 portrait) */}
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {certificateGallery.slice(2, 5).map((c) => (
+                <button
+                  key={c.src}
+                  type="button"
+                  onClick={() => setPreview(c)}
+                  className="reveal group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm transition hover:shadow-xl"
+                >
+                  <img
+                    src={c.src}
+                    alt={c.alt}
+                    loading="lazy"
+                    className="block h-auto w-full object-contain transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent opacity-0 transition group-hover:opacity-100" />
+                  <span className="absolute bottom-3.5 left-3.5 right-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
+                    {c.alt}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Row 3: Certificates #6, #7, #8 with upper ceiling trimmed cleanly */}
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {certificateGallery.slice(5).map((c) => (
+                <button
+                  key={c.src}
+                  type="button"
+                  onClick={() => setPreview(c)}
+                  className="reveal group relative aspect-[8/15] overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-sm transition hover:shadow-xl"
+                >
+                  <img
+                    src={c.src}
+                    alt={c.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-bottom transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent opacity-0 transition group-hover:opacity-100" />
+                  <span className="absolute bottom-3.5 left-3.5 right-3.5 translate-y-2 text-left text-xs font-semibold text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 sm:text-sm">
+                    {c.alt}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Wide container so 4 full-size reels fit completely in each slide with zero cut-off */}
+      <div id="reels" className="mx-auto mt-16 max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
+              Real Lab Reels ({reels.length} Videos)
+            </p>
+            <h3 className="mt-1 font-serif text-2xl font-extrabold text-navy-900">
+              Watch Our Latest Reels
+            </h3>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white"
             >
-              {reels.map((r) => (
-                <ReelCard
-                  key={r.id}
-                  reel={r}
-                  isUnmuted={unmutedId === r.id}
-                  onToggleMute={() => toggleMute(r.id)}
-                />
-              ))}
-            </div>
-          )}
+              Follow on Instagram
+            </a>
+            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+              {safeReelPage + 1} / {reelSlides.length}
+            </span>
+            <button
+              type="button"
+              onClick={prevReels}
+              aria-label="Previous reels"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextReels}
+              aria-label="Next reels"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-6 overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{ transform: `translateX(-${safeReelPage * 100}%)` }}
+          >
+            {reelSlides.map((group, idx) => (
+              <div
+                key={idx}
+                className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
+              >
+                {group.map((r) => (
+                  <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
+                    <ReelCard
+                      reel={r}
+                      isUnmuted={unmutedId === r.id}
+                      onToggleMute={() => toggleMute(r.id)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Our Student Reviews Section (directly below Watch Our Latest Reels) */}
+      <div id="review-reels" className="mx-auto mt-16 max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
+              Student Stories ({reviewReels.length} Videos)
+            </p>
+            <h3 className="mt-1 font-serif text-2xl font-extrabold text-navy-900">
+              Our Student Reviews
+            </h3>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white"
+            >
+              More Reviews on Instagram
+            </a>
+            {reviewSlides.length > 1 && (
+              <>
+                <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+                  {safeReviewPage + 1} / {reviewSlides.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={prevReviews}
+                  aria-label="Previous student reviews"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextReviews}
+                  aria-label="Next student reviews"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-6 overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{ transform: `translateX(-${safeReviewPage * 100}%)` }}
+          >
+            {reviewSlides.map((group, idx) => (
+              <div
+                key={idx}
+                className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
+              >
+                {group.map((r) => (
+                  <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
+                    <ReelCard
+                      reel={r}
+                      isUnmuted={unmutedId === r.id}
+                      onToggleMute={() => toggleMute(r.id)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -735,6 +958,36 @@ export function GalleryAndReels() {
 
 /* ---------------- 6. Student Reviews (Reference UI) ---------------- */
 export function Testimonials() {
+  const getPerSlide = () => {
+    if (typeof window === 'undefined') return 4
+    if (window.innerWidth < 640) return 1
+    if (window.innerWidth < 1024) return 2
+    return 4
+  }
+
+  const [perSlide, setPerSlide] = useState(getPerSlide)
+  const [page, setPage] = useState(0)
+
+  useEffect(() => {
+    const onResize = () => setPerSlide(getPerSlide())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const cards = [
+    { type: 'summary', id: 'rating-summary' },
+    ...testimonials.map((t) => ({ type: 'review', id: t.name, ...t })),
+  ]
+
+  const slides = []
+  for (let i = 0; i < cards.length; i += perSlide) {
+    slides.push(cards.slice(i, i + perSlide))
+  }
+
+  const safePage = Math.min(page, Math.max(0, slides.length - 1))
+  const prev = () => setPage((safePage - 1 + slides.length) % slides.length)
+  const next = () => setPage((safePage + 1) % slides.length)
+
   return (
     <section className="bg-[#F4FAFA] py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -744,40 +997,87 @@ export function Testimonials() {
           subtitle="Real stories from MLT, DMLT, and BSc MLT students trained at MSID."
         />
 
-        <div className="reveal mt-10 grid gap-5 md:grid-cols-4">
-          {/* Rating Summary Card */}
-          <div className="flex flex-col justify-center rounded-2xl border border-teal-200/80 bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-1 text-gold-500">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <p className="mt-3 font-serif text-4xl font-extrabold text-navy-900 tabular-nums">4.9 / 5</p>
-            <p className="mt-1 text-xs font-semibold text-teal-700">Student Practical Rating</p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
-              Rated highly for daily hands-on lab access, real samples, and personal guidance in {contact.shortLocation}.
-            </p>
-          </div>
-
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
+        {slides.length > 1 && (
+          <div className="mt-6 flex items-center justify-center gap-2 lg:hidden">
+            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+              {safePage + 1} / {slides.length}
+            </span>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous review"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
             >
-              <div>
-                <div className="flex items-center gap-0.5 text-gold-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">&ldquo;{t.text}&rdquo;</p>
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next review"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        <div className="reveal mt-6 overflow-hidden lg:mt-10">
+          <div
+            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            style={{ transform: `translateX(-${safePage * 100}%)` }}
+          >
+            {slides.map((group, idx) => (
+              <div
+                key={idx}
+                className="grid w-full shrink-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {group.map((item) =>
+                  item.type === 'summary' ? (
+                    <div
+                      key={item.id}
+                      className="flex flex-col justify-center rounded-2xl border border-teal-200/80 bg-white p-6 shadow-sm"
+                    >
+                      <div className="flex items-center gap-1 text-gold-500">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-current" />
+                        ))}
+                      </div>
+                      <p className="mt-3 font-serif text-4xl font-extrabold text-navy-900 tabular-nums">
+                        4.9 / 5
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-teal-700">
+                        Student Practical Rating
+                      </p>
+                      <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                        Rated highly for daily hands-on lab access, real samples, and personal
+                        guidance in {contact.shortLocation}.
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      key={item.id}
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
+                    >
+                      <div>
+                        <div className="flex items-center gap-0.5 text-gold-500">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                          ))}
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                          &ldquo;{item.text}&rdquo;
+                        </p>
+                      </div>
+                      <div className="mt-5 border-t border-slate-100 pt-3">
+                        <p className="font-serif text-sm font-bold text-navy-900">{item.name}</p>
+                        <p className="text-xs text-teal-700">{item.role}</p>
+                      </div>
+                    </div>
+                  ),
+                )}
               </div>
-              <div className="mt-5 border-t border-slate-100 pt-3">
-                <p className="font-serif text-sm font-bold text-navy-900">{t.name}</p>
-                <p className="text-xs text-teal-700">{t.role}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -811,9 +1111,8 @@ export function FAQ() {
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-teal-600 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
+                    className={`h-5 w-5 shrink-0 text-teal-600 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                      }`}
                   />
                 </button>
                 {isOpen && (
@@ -845,10 +1144,7 @@ export function LocationMap() {
           {/* Left: Location Details */}
           <div className="flex flex-col justify-between bg-navy-900 p-7 text-white sm:p-9 lg:col-span-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-400">
-                <MapPin className="h-3.5 w-3.5" /> Exact Lab Location
-              </span>
-              <h3 className="mt-4 font-serif text-2xl font-extrabold leading-snug">
+              <h3 className="font-serif text-2xl font-extrabold leading-snug">
                 MS Institute of Diagnostics
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -893,7 +1189,7 @@ export function LocationMap() {
                 rel="noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/10 py-3 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
               >
-                <MessageCircle className="h-4 w-4 text-teal-400" /> WhatsApp {contact.displayPhone}
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp {contact.displayPhone}
               </a>
             </div>
           </div>
@@ -946,7 +1242,7 @@ export function Footer() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy-900 transition hover:bg-teal-50"
             >
-              <MessageCircle className="h-4 w-4 text-teal-600" /> WhatsApp Now
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp Now
             </a>
           </div>
         </div>
@@ -967,7 +1263,7 @@ export function Footer() {
           <div>
             <p className="font-serif text-sm font-bold text-navy-900">Quick Links</p>
             <ul className="mt-3 space-y-2 text-xs text-slate-600">
-              <li><a href="#compare" className="hover:text-teal-600">MSID vs Others</a></li>
+              <li><a href="#compare" className="hover:text-teal-600">What Sets Us Apart</a></li>
               <li><a href="#courses" className="hover:text-teal-600">45 Days Fee (₹9,999)</a></li>
               <li><a href="#services" className="hover:text-teal-600">Lab Modules &amp; Services</a></li>
               <li><a href="#videos" className="hover:text-teal-600">Lab Videos</a></li>

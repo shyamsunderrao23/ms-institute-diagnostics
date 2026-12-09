@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { Menu, X, Phone } from 'lucide-react'
+import { WhatsAppIcon } from './BrandIcons.jsx'
 import { navLinks, contact } from '../data.js'
 
 export function useReveal() {
@@ -35,30 +36,16 @@ export function PulseLine({ className = '' }) {
   )
 }
 
-export function SectionHeading({ eyebrow, title, subtitle, light = false }) {
+export function SectionHeading({ title, light = false }) {
   return (
     <div className="reveal mx-auto max-w-2xl text-center">
-      {eyebrow && (
-        <span
-          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${
-            light ? 'bg-white/10 text-teal-400 ring-1 ring-white/15' : 'bg-teal-50 text-teal-700 ring-1 ring-teal-200/70'
-          }`}
-        >
-          {eyebrow}
-        </span>
-      )}
       <h2
-        className={`mt-3 font-serif text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl ${
+        className={`font-serif text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl ${
           light ? 'text-white' : 'text-navy-900'
         }`}
       >
         {title}
       </h2>
-      {subtitle && (
-        <p className={`mt-3 text-sm leading-relaxed sm:text-base ${light ? 'text-slate-300' : 'text-slate-500'}`}>
-          {subtitle}
-        </p>
-      )}
     </div>
   )
 }
@@ -67,26 +54,33 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
-      {/* Top white utility bar (matching reference UI) */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3">
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
+      {/* Single sleek header bar: Logo | Centered Menu Items | Call & Enroll CTAs */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="#top" className="flex shrink-0 items-center gap-3">
           <img src="/msid-logo.png" alt="MSID logo" className="h-9 w-auto sm:h-11" />
-          <span className="hidden border-l border-slate-200 pl-3 text-[11px] font-bold uppercase leading-tight tracking-[0.15em] text-navy-900 sm:block">
+          <span className="hidden border-l border-slate-200 pl-3 text-[11px] font-bold uppercase leading-tight tracking-[0.15em] text-navy-900 xl:block">
             MS Institute
             <br />
             <span className="text-teal-600">of Diagnostics</span>
           </span>
         </a>
 
-        <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-medium text-slate-600 md:flex">
-          <MapPin className="h-3.5 w-3.5 text-teal-600" />
-          <span>{contact.shortLocation}</span>
-          <span className="mx-1 text-slate-300">|</span>
-          <span className="font-semibold text-navy-900">45 Days Practical · ₹9,999/-</span>
-        </div>
+        {/* Centered navigation menu items */}
+        <ul className="hidden items-center justify-center gap-1 lg:flex">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="rounded-full px-3 py-1.5 text-sm font-semibold text-navy-900 transition hover:bg-teal-50 hover:text-teal-700"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={`tel:${contact.phone.replace(/\s/g, '')}`}
             className="hidden items-center gap-1.5 rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-700 sm:inline-flex"
@@ -94,7 +88,7 @@ export function Navbar() {
             <Phone className="h-3.5 w-3.5" /> {contact.displayPhone}
           </a>
           <a
-            href="#courses"
+            href="#contact"
             className="hidden items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-xs font-bold text-navy-950 shadow-sm transition hover:bg-gold-400 sm:inline-flex"
           >
             Enroll Now
@@ -110,66 +104,77 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Bottom brand navigation bar */}
-      <div className="hidden bg-navy-900 lg:block">
-        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 lg:px-8">
-          <div aria-hidden="true" />
-          <ul className="flex items-center justify-center gap-1">
+      {/* Mobile backdrop overlay (click outside to close smoothly) */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`absolute left-0 right-0 top-full z-40 h-screen bg-navy-950/25 backdrop-blur-[1px] transition-opacity lg:hidden ${
+          open
+            ? 'pointer-events-auto opacity-100 duration-300 ease-out'
+            : 'pointer-events-none opacity-0 duration-500 ease-in-out'
+        }`}
+      />
+
+      {/* Mobile floating overlay drawer — never pushes banner down; opens smoothly, closes slowly */}
+      <div
+        aria-hidden={!open}
+        className={`absolute left-0 right-0 top-full z-50 grid overflow-hidden border-t border-slate-100 bg-white/98 shadow-xl backdrop-blur-md transition-all lg:hidden ${
+          open
+            ? 'pointer-events-auto grid-rows-[1fr] translate-y-0 opacity-100 duration-300 ease-out'
+            : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-500 ease-in-out'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-5 pb-5 pt-2">
             {navLinks.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-slate-200 transition hover:bg-white/10 hover:text-white"
-                >
-                  {l.label}
-                </a>
-              </li>
+              <a
+                key={l.href}
+                href={l.href}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-teal-50"
+              >
+                {l.label}
+              </a>
             ))}
-          </ul>
-          <div className="flex justify-end">
-            <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1 text-xs font-bold text-navy-900 transition hover:bg-teal-50"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-teal-600" /> WhatsApp Us
-            </a>
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                tabIndex={open ? 0 : -1}
+                className="flex items-center justify-center gap-1.5 rounded-full bg-teal-600 py-2.5 text-xs font-semibold text-white"
+              >
+                <Phone className="h-3.5 w-3.5" /> Call Now
+              </a>
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={open ? 0 : -1}
+                className="flex items-center justify-center gap-1.5 rounded-full bg-navy-900 py-2.5 text-xs font-semibold text-white"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Mobile drawer */}
-      {open && (
-        <div className="border-t border-slate-100 bg-white px-5 pb-5 pt-2 lg:hidden">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-navy-900 hover:bg-teal-50"
-            >
-              {l.label}
-            </a>
-          ))}
-          <div className="mt-3 grid grid-cols-2 gap-2.5">
-            <a
-              href={`tel:${contact.phone.replace(/\s/g, '')}`}
-              className="flex items-center justify-center gap-1.5 rounded-full bg-teal-600 py-2.5 text-xs font-semibold text-white"
-            >
-              <Phone className="h-3.5 w-3.5" /> Call Now
-            </a>
-            <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-full bg-navy-900 py-2.5 text-xs font-semibold text-white"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-teal-400" /> WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
     </header>
+  )
+}
+
+export function FloatingWhatsApp() {
+  return (
+    <a
+      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
+        'Hello MSID! I would like to know more about the 45 Days Practical MLT Training Program.',
+      )}`}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat with MSID on WhatsApp"
+      className="group fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] p-3.5 text-white shadow-[0_10px_28px_rgba(37,211,102,0.45)] ring-4 ring-white/90 transition duration-300 hover:scale-105 hover:bg-[#1FB858] sm:px-5 sm:py-3.5"
+    >
+      <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
+      <span className="hidden text-sm font-bold tracking-tight sm:inline">WhatsApp Us</span>
+    </a>
   )
 }

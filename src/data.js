@@ -26,13 +26,13 @@ export const contact = {
 }
 
 export const navLinks = [
-  { label: 'Why MSID', href: '#compare' },
+  { label: 'Home', href: '#top' },
+  { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Eligibility', href: '#eligibility' },
-  { label: 'Fee ₹9,999', href: '#courses' },
-  { label: 'Videos', href: '#videos' },
-  { label: 'Gallery & Reels', href: '#gallery' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Videos', href: '#reels' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export const heroBanners = [
@@ -302,20 +302,86 @@ export const videos = [
 ]
 
 export const gallery = [
-  { src: '/images/msid-poster.jpg', alt: 'MSID 45 Days Practical Training Program', span: 'col-span-2 md:col-span-2 md:row-span-2' },
-  { src: '/images/gallery/gallery-1.jpg', alt: 'Diagnostic Center Reception & Waiting Lounge' },
-  { src: '/images/gallery/gallery-2.jpg', alt: 'Centrifuge & Sample Preparation Station' },
-  { src: '/images/gallery/gallery-3.jpg', alt: 'Vacutainer Tubes & Sample Collection Desk', span: 'col-span-2 md:col-span-2' },
-  { src: '/images/gallery/gallery-4.png', alt: 'Automated Hematology & Biochemistry Analyzers', span: 'col-span-2 md:col-span-2' },
-  { src: '/images/gallery/gallery-5.png', alt: 'Clinical Lab Equipment & Reagent Storage' },
-  { src: '/images/gallery/gallery-6.png', alt: 'Center Lobby & Student Orientation Area' },
+  { src: '/images/gallery/gallery-1.jpg', alt: 'MSID Gallery 1', span: 'col-span-2 md:col-span-2 md:row-span-2' },
+  { src: '/images/gallery/gallery-2.jpg', alt: 'MSID Gallery 2' },
+  { src: '/images/gallery/gallery-3.jpg', alt: 'MSID Gallery 3' },
+  { src: '/images/gallery/gallery-4.png', alt: 'MSID Gallery 4' },
+  { src: '/images/gallery/gallery-5.png', alt: 'MSID Gallery 5' },
+  { src: '/images/gallery/gallery-6.png', alt: 'MSID Gallery 6' },
+  { src: '/images/gallery/gallery-7.jpeg', alt: 'MSID Gallery 7', span: 'col-span-2 md:col-span-2' },
+  { src: '/images/gallery/gallery-8.jpeg', alt: 'MSID Gallery 8' },
+  { src: '/images/gallery/gallery-9.jpeg', alt: 'MSID Gallery 9' },
+  { src: '/images/gallery/gallery-10.jpeg', alt: 'MSID Gallery 10' },
+  { src: '/images/gallery/gallery-11.jpeg', alt: 'MSID Gallery 11' },
+  { src: '/images/gallery/gallery-12.jpeg', alt: 'MSID Gallery 12' },
+  { src: '/images/gallery/gallery-13.jpeg', alt: 'MSID Gallery 13' },
+  { src: '/images/gallery/gallery-14.jpeg', alt: 'MSID Gallery 14', span: 'col-span-2 md:col-span-2' },
+  { src: '/images/gallery/gallery-15.jpeg', alt: 'MSID Gallery 15' },
+  { src: '/images/gallery/gallery-16.jpeg', alt: 'MSID Lab Charts & CounCell-21 Analyzer', span: 'col-span-2 md:col-span-2 md:row-span-2' },
+  { src: '/images/gallery/gallery-17.jpeg', alt: 'MSID Gallery 17', span: 'col-span-2 md:col-span-2' },
+  { src: '/images/gallery/gallery-18.jpeg', alt: 'MSID Gallery 18', span: 'col-span-2 md:col-span-2' },
 ]
 
-export const galleryPosters = [
-  { src: '/images/img1.jpeg', alt: 'MSID Practical Training Program Poster 1' },
-  { src: '/images/img2.jpeg', alt: 'MSID Hands-on Practical Training Poster 2' },
-  { src: '/images/img3.jpeg', alt: 'MSID Lab & Allied Health Training Poster 3' },
-  { src: '/images/img4.jpeg', alt: 'MSID Practical Training Program Poster 4' },
+export const practicalServices = [
+  {
+    step: '01',
+    image: '/images/sample-collection.png',
+    title: 'Patient Receiving',
+    desc: 'Front-desk patient registration, test requisition verification, and smooth diagnostic counter handling.',
+  },
+  {
+    step: '02',
+    image: '/images/Sample Collection.png',
+    title: 'Sample Collection',
+    desc: 'Safe blood phlebotomy, vacutainer selection, barcoding, and proper patient sample labeling.',
+  },
+  {
+    step: '03',
+    image: '/images/Centrifugation.png',
+    title: 'Centrifugation',
+    desc: 'Accurate serum and plasma separation with proper RPM settings, timing, and tube balancing.',
+  },
+  {
+    step: '04',
+    image: '/images/Sample Processing.png',
+    title: 'Sample Processing',
+    desc: 'Pre-analytical specimen preparation, aliquoting, slide preparation, and real-time bench handling.',
+  },
+  {
+    step: '05',
+    image: '/images/Machine Operation.png',
+    title: 'Machine Operation',
+    desc: 'Hands-on daily operation of CBC cell counters, biochemistry analyzers, and automated lab instruments.',
+  },
+  {
+    step: '06',
+    image: '/images/Calibration.png',
+    title: 'Calibration',
+    desc: 'Routine instrument calibration, daily internal quality control (QC), and accuracy checks.',
+  },
+  {
+    step: '07',
+    image: '/images/Report Entries.png',
+    title: 'Report Entries',
+    desc: 'Clinical result verification, normal range validation, and error-free diagnostic report entry.',
+  },
+  {
+    step: '08',
+    image: '/images/System Work.png',
+    title: 'System Work',
+    desc: 'Lab software (LIS) operation, digital patient records, billing entries, and report printing.',
+  },
+]
+
+export const certificateGallery = [
+  { src: '/images/certificates/certi8.jpeg', alt: '45 Days Practical Training Certificate #1', span: 'col-span-2 md:col-span-7 md:row-span-2' },
+  { src: '/images/certificates/certi2.jpeg', alt: '45 Days Practical Training Certificate #2', span: 'col-span-2 md:col-span-5 md:row-span-2' },
+  { src: '/images/certificates/certi3.jpeg', alt: '45 Days Practical Training Certificate #3' },
+  { src: '/images/certificates/certi4.jpeg', alt: '45 Days Practical Training Certificate #4' },
+  { src: '/images/certificates/certi5.jpeg', alt: '45 Days Practical Training Certificate #5' },
+  { src: '/images/certificates/certi7.jpeg', alt: '45 Days Practical Training Certificate #6' },
+  { src: '/images/certificates/certi1.jpeg', alt: '45 Days Practical Training Certificate #7' },
+  { src: '/images/certificates/certi9.jpeg', alt: '45 Days Practical Training Certificate #8' },
 ]
 
 const reelNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21]
@@ -325,6 +391,13 @@ export const reels = reelNumbers.map((n, idx) => ({
   src: `/reels/v${n}.mp4`,
   title: `MSID Lab Reel #${idx + 1}`,
   tag: `Reel ${idx + 1}`,
+}))
+
+export const reviewReels = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+  id: `review-${n}`,
+  src: `/review-reels/review-${n}.mp4`,
+  title: `Student Review #${n}`,
+  tag: `Review ${n}`,
 }))
 
 export const testimonials = [
