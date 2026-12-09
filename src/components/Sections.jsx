@@ -321,10 +321,10 @@ export function PracticalServices() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Our Practical Training Services" />
 
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12 lg:mt-14 lg:grid-cols-4">
           {practicalServices.map(({ step, image, title, desc }) => (
             <div key={title} className="reveal flex flex-col items-center text-center">
-              <div className="flex h-44 w-full items-center justify-center overflow-hidden">
+              <div className="flex h-32 w-full items-center justify-center overflow-hidden sm:h-40 lg:h-44">
                 <img
                   src={image}
                   alt={title}
@@ -332,15 +332,15 @@ export function PracticalServices() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <div className="mt-5 flex items-center justify-center gap-2">
+              <div className="mt-3 flex items-center justify-center gap-1.5 sm:mt-5 sm:gap-2">
                 <span className="font-serif text-sm font-extrabold tracking-wider text-teal-600">
                   {step}
                 </span>
-                <h3 className="font-serif text-xl font-extrabold text-navy-900 sm:text-[1.35rem]">
+                <h3 className="font-serif text-base font-extrabold leading-snug text-navy-900 sm:text-xl lg:text-[1.35rem]">
                   {title}
                 </h3>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+              <p className="mt-2 hidden text-sm leading-relaxed text-slate-600 lg:block">{desc}</p>
             </div>
           ))}
         </div>
@@ -596,28 +596,7 @@ export function GalleryAndReels() {
         />
 
         {/* Responsive Mobile Slider (only on mobile/tablet < md) */}
-        <div className="mt-8 md:hidden">
-          <div className="mb-4 flex items-center justify-end gap-2">
-            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
-              {galleryIdx + 1} / {gallery.length}
-            </span>
-            <button
-              type="button"
-              onClick={prevGallery}
-              aria-label="Previous gallery photo"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={nextGallery}
-              aria-label="Next gallery photo"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+        <div className="relative mt-8 md:hidden">
           <div className="overflow-hidden rounded-2xl">
             <div
               className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -644,6 +623,22 @@ export function GalleryAndReels() {
               ))}
             </div>
           </div>
+          <button
+            type="button"
+            onClick={prevGallery}
+            aria-label="Previous gallery photo"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={nextGallery}
+            aria-label="Next gallery photo"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
         </div>
 
         {/* Desktop Bento Collage Gallery Grid (all 18 real images) */}
@@ -674,28 +669,7 @@ export function GalleryAndReels() {
           <SectionHeading title="Student Certificate Gallery" />
 
           {/* Responsive Mobile Slider (only on mobile/tablet < md) */}
-          <div className="mt-8 md:hidden">
-            <div className="mb-4 flex items-center justify-end gap-2">
-              <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
-                {certIdx + 1} / {certificateGallery.length}
-              </span>
-              <button
-                type="button"
-                onClick={prevCert}
-                aria-label="Previous certificate"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={nextCert}
-                aria-label="Next certificate"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+          <div className="relative mt-8 md:hidden">
             <div className="overflow-hidden rounded-2xl">
               <div
                 className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -723,6 +697,22 @@ export function GalleryAndReels() {
                 ))}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={prevCert}
+              aria-label="Previous certificate"
+              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={nextCert}
+              aria-label="Next certificate"
+              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
 
           {/* Desktop Bento Certificate Gallery (unchanged) */}
@@ -819,50 +809,70 @@ export function GalleryAndReels() {
             >
               Follow on Instagram
             </a>
-            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
-              {safeReelPage + 1} / {reelSlides.length}
-            </span>
-            <button
-              type="button"
-              onClick={prevReels}
-              aria-label="Previous reels"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={nextReels}
-              aria-label="Next reels"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            <div className="hidden items-center gap-2 lg:flex">
+              <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
+                {safeReelPage + 1} / {reelSlides.length}
+              </span>
+              <button
+                type="button"
+                onClick={prevReels}
+                aria-label="Previous reels"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextReels}
+                aria-label="Next reels"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="mt-6 overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-            style={{ transform: `translateX(-${safeReelPage * 100}%)` }}
-          >
-            {reelSlides.map((group, idx) => (
-              <div
-                key={idx}
-                className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
-              >
-                {group.map((r) => (
-                  <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
-                    <ReelCard
-                      reel={r}
-                      isUnmuted={unmutedId === r.id}
-                      onToggleMute={() => toggleMute(r.id)}
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
+        <div className="relative mt-6">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{ transform: `translateX(-${safeReelPage * 100}%)` }}
+            >
+              {reelSlides.map((group, idx) => (
+                <div
+                  key={idx}
+                  className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
+                >
+                  {group.map((r) => (
+                    <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
+                      <ReelCard
+                        reel={r}
+                        isUnmuted={unmutedId === r.id}
+                        onToggleMute={() => toggleMute(r.id)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={prevReels}
+            aria-label="Previous reel"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white lg:hidden"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={nextReels}
+            aria-label="Next reel"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white lg:hidden"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
         </div>
       </div>
 
@@ -887,7 +897,7 @@ export function GalleryAndReels() {
               More Reviews on Instagram
             </a>
             {reviewSlides.length > 1 && (
-              <>
+              <div className="hidden items-center gap-2 lg:flex">
                 <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
                   {safeReviewPage + 1} / {reviewSlides.length}
                 </span>
@@ -907,33 +917,55 @@ export function GalleryAndReels() {
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
-              </>
+              </div>
             )}
           </div>
         </div>
 
-        <div className="mt-6 overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-            style={{ transform: `translateX(-${safeReviewPage * 100}%)` }}
-          >
-            {reviewSlides.map((group, idx) => (
-              <div
-                key={idx}
-                className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
-              >
-                {group.map((r) => (
-                  <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
-                    <ReelCard
-                      reel={r}
-                      isUnmuted={unmutedId === r.id}
-                      onToggleMute={() => toggleMute(r.id)}
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
+        <div className="relative mt-6">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{ transform: `translateX(-${safeReviewPage * 100}%)` }}
+            >
+              {reviewSlides.map((group, idx) => (
+                <div
+                  key={idx}
+                  className="grid w-full shrink-0 grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 sm:justify-items-stretch lg:grid-cols-4"
+                >
+                  {group.map((r) => (
+                    <div key={r.id} className="w-full max-w-[360px] sm:max-w-none">
+                      <ReelCard
+                        reel={r}
+                        isUnmuted={unmutedId === r.id}
+                        onToggleMute={() => toggleMute(r.id)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
+          {reviewSlides.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prevReviews}
+                aria-label="Previous student review"
+                className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white lg:hidden"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={nextReviews}
+                aria-label="Next student review"
+                className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-lg backdrop-blur-sm transition hover:bg-teal-600 hover:text-white lg:hidden"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -997,87 +1029,86 @@ export function Testimonials() {
           subtitle="Real stories from MLT, DMLT, and BSc MLT students trained at MSID."
         />
 
-        {slides.length > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-2 lg:hidden">
-            <span className="px-2 text-xs font-bold text-slate-500 tabular-nums">
-              {safePage + 1} / {slides.length}
-            </span>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous review"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
+        <div className="reveal relative mt-10">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{ transform: `translateX(-${safePage * 100}%)` }}
             >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next review"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-navy-900 shadow-xs transition hover:border-teal-500 hover:bg-teal-50"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
-        <div className="reveal mt-6 overflow-hidden lg:mt-10">
-          <div
-            className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-            style={{ transform: `translateX(-${safePage * 100}%)` }}
-          >
-            {slides.map((group, idx) => (
-              <div
-                key={idx}
-                className="grid w-full shrink-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-              >
-                {group.map((item) =>
-                  item.type === 'summary' ? (
-                    <div
-                      key={item.id}
-                      className="flex flex-col justify-center rounded-2xl border border-teal-200/80 bg-white p-6 shadow-sm"
-                    >
-                      <div className="flex items-center gap-1 text-gold-500">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-current" />
-                        ))}
-                      </div>
-                      <p className="mt-3 font-serif text-4xl font-extrabold text-navy-900 tabular-nums">
-                        4.9 / 5
-                      </p>
-                      <p className="mt-1 text-xs font-semibold text-teal-700">
-                        Student Practical Rating
-                      </p>
-                      <p className="mt-3 text-xs leading-relaxed text-slate-500">
-                        Rated highly for daily hands-on lab access, real samples, and personal
-                        guidance in {contact.shortLocation}.
-                      </p>
-                    </div>
-                  ) : (
-                    <div
-                      key={item.id}
-                      className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
-                    >
-                      <div>
-                        <div className="flex items-center gap-0.5 text-gold-500">
+              {slides.map((group, idx) => (
+                <div
+                  key={idx}
+                  className="grid w-full shrink-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                >
+                  {group.map((item) =>
+                    item.type === 'summary' ? (
+                      <div
+                        key={item.id}
+                        className="flex flex-col justify-center rounded-2xl border border-teal-200/80 bg-white px-12 py-6 shadow-sm lg:p-6"
+                      >
+                        <div className="flex items-center gap-1 text-gold-500">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                            <Star key={i} className="h-4 w-4 fill-current" />
                           ))}
                         </div>
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                          &ldquo;{item.text}&rdquo;
+                        <p className="mt-3 font-serif text-4xl font-extrabold text-navy-900 tabular-nums">
+                          4.9 / 5
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-teal-700">
+                          Student Practical Rating
+                        </p>
+                        <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                          Rated highly for daily hands-on lab access, real samples, and personal
+                          guidance in {contact.shortLocation}.
                         </p>
                       </div>
-                      <div className="mt-5 border-t border-slate-100 pt-3">
-                        <p className="font-serif text-sm font-bold text-navy-900">{item.name}</p>
-                        <p className="text-xs text-teal-700">{item.role}</p>
+                    ) : (
+                      <div
+                        key={item.id}
+                        className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white px-12 py-6 shadow-sm lg:p-6"
+                      >
+                        <div>
+                          <div className="flex items-center gap-0.5 text-gold-500">
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                            ))}
+                          </div>
+                          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                            &ldquo;{item.text}&rdquo;
+                          </p>
+                        </div>
+                        <div className="mt-5 border-t border-slate-100 pt-3">
+                          <p className="font-serif text-sm font-bold text-navy-900">{item.name}</p>
+                          <p className="text-xs text-teal-700">{item.role}</p>
+                        </div>
                       </div>
-                    </div>
-                  ),
-                )}
-              </div>
-            ))}
+                    ),
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
+
+          {slides.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous review"
+                className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-navy-900 shadow-md backdrop-blur-sm transition hover:border-teal-500 hover:bg-teal-600 hover:text-white lg:hidden"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next review"
+                className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-navy-900 shadow-md backdrop-blur-sm transition hover:border-teal-500 hover:bg-teal-600 hover:text-white lg:hidden"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </section>
