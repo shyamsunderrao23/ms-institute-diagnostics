@@ -5,6 +5,7 @@ import {
   FeeAndEligibility,
   Services,
   PracticalServices,
+  PricingSection,
   VideoShowcase,
   GalleryAndReels,
   Testimonials,
@@ -24,6 +25,7 @@ export default function App() {
         {/* <FeeAndEligibility /> */}
         <Services />
         <PracticalServices />
+        <PricingSection />
         {/* <VideoShowcase /> */}
         <GalleryAndReels />
         <Testimonials />

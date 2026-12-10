@@ -1,4 +1,15 @@
 import {
+  ClipboardCheck,
+  Syringe,
+  RefreshCw,
+  FlaskConical,
+  Cpu,
+  SlidersHorizontal,
+  FileCheck2,
+  Monitor,
+  Microscope,
+} from 'lucide-react'
+import {
   LabFlaskIcon,
   AnalyzerMachineIcon,
   FeeTagIcon,
@@ -324,52 +335,49 @@ export const gallery = [
 
 export const practicalServices = [
   {
-    step: '01',
-    image: '/images/sample-collection.png',
+    icon: ClipboardCheck,
     title: 'Patient Receiving',
     desc: 'Front-desk patient registration, test requisition verification, and smooth diagnostic counter handling.',
   },
   {
-    step: '02',
-    image: '/images/Sample Collection.png',
+    icon: Syringe,
     title: 'Sample Collection',
     desc: 'Safe blood phlebotomy, vacutainer selection, barcoding, and proper patient sample labeling.',
   },
   {
-    step: '03',
-    image: '/images/Centrifugation.png',
+    icon: RefreshCw,
     title: 'Centrifugation',
     desc: 'Accurate serum and plasma separation with proper RPM settings, timing, and tube balancing.',
   },
   {
-    step: '04',
-    image: '/images/Sample Processing.png',
+    icon: FlaskConical,
     title: 'Sample Processing',
     desc: 'Pre-analytical specimen preparation, aliquoting, slide preparation, and real-time bench handling.',
   },
   {
-    step: '05',
-    image: '/images/Machine Operation.png',
+    icon: Cpu,
     title: 'Machine Operation',
     desc: 'Hands-on daily operation of CBC cell counters, biochemistry analyzers, and automated lab instruments.',
   },
   {
-    step: '06',
-    image: '/images/Calibration.png',
+    icon: SlidersHorizontal,
     title: 'Calibration',
     desc: 'Routine instrument calibration, daily internal quality control (QC), and accuracy checks.',
   },
   {
-    step: '07',
-    image: '/images/Report Entries.png',
+    icon: FileCheck2,
     title: 'Report Entries',
     desc: 'Clinical result verification, normal range validation, and error-free diagnostic report entry.',
   },
   {
-    step: '08',
-    image: '/images/System Work.png',
+    icon: Monitor,
     title: 'System Work',
     desc: 'Lab software (LIS) operation, digital patient records, billing entries, and report printing.',
+  },
+  {
+    icon: Microscope,
+    title: 'Complete Lab Workflow',
+    desc: 'End-to-end practical diagnostic lab workflow mastered daily from patient walk-in to final report.',
   },
 ]
 
@@ -404,17 +412,30 @@ export const testimonials = [
   {
     name: 'Sravani K.',
     role: 'BSc MLT Student',
+    avatar: '/images/certificates/certi3.jpeg',
+    bgImage: '/images/gallery/gallery-9.jpeg',
     text: 'After my degree I had only theory knowledge. In 45 days at MSID I learned CBC cell counter, biochemistry analyzer, and report interpretation with real confidence.',
   },
   {
     name: 'Karthik Reddy',
     role: 'DMLT Graduate',
-    text: 'Best practical training in Nizampet. Our sir explains every step of sample processing, urine profile, and quality control personally until we get it right.',
+    avatar: '/images/certificates/certi9.jpeg',
+    bgImage: '/images/gallery/gallery-18.jpeg',
+    text: 'Best practical training in Nizampet. Our sir explains every step of sample processing, centrifugation, calibration, and quality control personally until we get it right.',
   },
   {
     name: 'Priya M.',
     role: 'B.Voc MLT Fresher',
+    avatar: '/images/certificates/certi4.jpeg',
+    bgImage: '/images/gallery/gallery-16.jpeg',
     text: 'Fee is very affordable at ₹9,999 and every single day is hands-on lab practice. It helped me clear my diagnostic lab interview smoothly.',
+  },
+  {
+    name: 'Nikhil Kumar',
+    role: 'MLT Student',
+    avatar: '/images/certificates/certi5.jpeg',
+    bgImage: '/images/gallery/gallery-7.jpeg',
+    text: 'From patient receiving and phlebotomy to running automated analyzers and LIS report entries, we practiced the complete lab workflow every day.',
   },
 ]
 
@@ -437,6 +458,10 @@ export const faqs = [
   },
   {
     q: 'Where is MS Institute of Diagnostics located and how can I enroll?',
-    a: 'We are located in Nizampet, Hyderabad. You can call or WhatsApp us directly at 96180 18855 or fill out the enquiry form on this page to reserve your seat in the next batch.',
+    a: 'We are located in Nizampet, Hyderabad. You can call or WhatsApp us directly at 96180 18855 to visit the lab and reserve your seat in the next batch.',
+  },
+  {
+    q: 'What are the batch timings and daily lab schedule?',
+    a: 'Our diagnostic training lab operates Monday to Saturday from 9:00 AM to 6:00 PM with flexible batch timings so final-year students and working graduates can practice comfortably.',
   },
 ]
